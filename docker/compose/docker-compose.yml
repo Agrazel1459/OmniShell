@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  omnishell:
+    build:
+      context: ../..
+      dockerfile: docker/Dockerfile
+    image: omnishell:latest
+    container_name: omnishell
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY in .env}
+    volumes:
+      - ../../state:/app/state
+      - ../../config:/app/config:ro
+      - workspace:/workspace
+    working_dir: /workspace
+    command: ["status"]
+
+volumes:
+  workspace:

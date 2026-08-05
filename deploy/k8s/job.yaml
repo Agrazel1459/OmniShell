@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: omnishell-run
+  labels:
+    app: omnishell
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: omnishell
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: omnishell
+          image: ghcr.io/agrazel1459/omnishell:latest
+          args: ["run", "--burst-ceiling", "20000"]
+          envFrom:
+            - secretRef:
+                name: omnishell-secrets
+          volumeMounts:
+            - name: state
+              mountPath: /app/state
+      volumes:
+        - name: state
+          persistentVolumeClaim:
+            claimName: omnishell-state-pvc

@@ -1,0 +1,2 @@
+# Runtime dependencies — intentionally empty.
+# omnishell/models.py uses urllib from the stdlib, no HTTP client required.
