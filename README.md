@@ -25,6 +25,10 @@ omnishell status
 
 Full walkthrough: [`docs/guides/getting-started.md`](docs/guides/getting-started.md)
 
+**New to terminals/Python/Git entirely?** Start here instead:
+[`docs/guides/beginners-guide.md`](docs/guides/beginners-guide.md) — a
+zero-assumed-knowledge, step-by-step install and usage walkthrough.
+
 ## Project layout
 
 ```
